@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .box {
+            padding: 100px 0;
+            width: 400px;
+            text-align: center;
+            background: rgb(231, 172, 172);
+            border-radius: 10px;
+            margin: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body> 
+    <div id="container">
+        <div v-if="showBook">
+            <p style="font-size: 24px;">{{title}} - {{author}} - {{age}} </p>
+            <button v-on:click="age++">Increase age</button>
+            <button v-on:click="age--">Deccrease age</button>
+        </div>
+        <button v-on:click="toggleShowBook">
+            <span v-if="showBook">Hide Books</span>
+            <span v-else>Show book</span>
+        </button>
+        <br>
+
+        <div class="box" v-on:mouseover="handleEvent">Mouseover (enter)</div>
+        <div class="box" v-on:mouseleave="handleEvent">Mouse Leave</div>
+        <div class="box" v-on:dblclick="handleEvent">Double Click</div>
+        <div class="box" v-on:mousemove="handleMouseMove">position - {{x}} {{y}} </div>
+    </div>
+    <script src="./test.js"></script>
+</body>
+</html>

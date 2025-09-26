@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        ul{
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        body{
+            background: #eee;
+            max-width: 960px;
+            margin: 10px;
+        }
+
+        .box{
+            margin: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            
+            background: rgb(166, 185, 236);
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            aspect-ratio: 3/4;
+            width: 100%;
+            max-width: 220px;
+        }
+        .box img {
+            height: 70px;
+            width: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        button{
+            margin-top: 12px;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+        button:hover{
+            background-color: rgb(46, 129, 255);
+        }
+
+        li.fav .box{
+            background: pink;
+        }
+    </style>
+</head>
+<body> 
+    <div id="container">
+        <h1 style="text-align: center;">Books That you should Read</h1>
+        <div v-if="showBook">
+            <ul>
+                <li v-for="book in books" v-bind:class="{ fav: book.isFav }" v-on:click="toggleFav(book)">
+                    <div class="box">
+                        <img v-bind:src="book.img" alt="book.title">
+                    <h2>{{book.title}}</h2> <p> {{book.author}} </p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <button v-on:click="toggleShowBook">
+            <span v-if="showBook">Hide Books</span>
+            <span v-else>Show book</span>
+        </button>
+        <br>
+    </div>
+
+       
+    <script src="./test.js"></script>
+</body>
+</html>
