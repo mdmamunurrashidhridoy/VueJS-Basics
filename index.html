@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        p{
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1> {{messageInUpperCase()}} </h1>
+        <span v-html="getMessage()"></span>
+        <p>Lucky Number: {{luckyNumber}} </p>
+        <p>Lucky Number is {{luckyNumber%2==0 ? 'even number':'odd number'}}.</p>
+        <p>Number Generated for him {{getRandomLuckyNumber()}}. </p>
+        <p>{{employee.name}} is {{employee.age}} years old. </p>
+        <p>Catch me if you can {{cmic}} {{catchMeIfYouCan()}}</p>
+        <p>employe salary is {{employee.salary}} </p>
+        <p>
+            <ol v-for="(project,index) in employee.projects">
+                <li>{{index}} {{project}} </li>
+            </ol>
+        </p>
+        <div v-bind:style="{backgroundColor:'green', fontSize:'48px', color:'white',margin:'10px', borderRadius:'5px',textAlign:'center'}">
+            Bangladesh
+        </div>
+        <div v-bind:style="{backgroundColor:'blue', fontSize:'48px', color:'white',margin:'10px', borderRadius:'5px', textAlign:'center'}">
+            INDIA
+        </div>
+                <div v-bind:style="{backgroundColor:'red', fontSize:'48px', color:'white',margin:'10px', borderRadius:'5px',textAlign:'center'}">
+            Japan
+        </div>
+    </div>
+</body>
+<script>
+    const {createApp, ref, reactive} = Vue;
+    createApp({
+        setup(){
+            const message = 'Hello👋, Prithibi🌍';
+            const luckyNumber = ref(17);
+            const cmic = ref(17);
+            const luckyNumbers = [7,10,11,12,17,25,22,98];
+            const employee=reactive({
+                name:'john',
+                age:30,
+                salary:50000,
+                projects:[
+                    'DIUTravelMate',
+                    'RouteRadar',
+                    'GreenBasket',
+                    'Xolomolo',
+                ],
+            });
+            function messageInUpperCase(){
+                return message.toUpperCase();
+            };
+            function getRandomLuckyNumber(){
+                luckyNumber.value = Math.floor(Math.random()*100);
+                return Math.floor(Math.random()*100);
+            };
+            function catchMeIfYouCan(){
+                setTimeout(() => {
+                    cmic.value = 77;
+                    employee.salary = 600000;
+                }, 2000);
+            };
+            function getMessage(){
+                return '<h1>Hridoy</h1>';
+            };
+            return{
+                messageInUpperCase,
+                luckyNumber,
+                luckyNumbers,
+                employee,
+                getRandomLuckyNumber,
+                catchMeIfYouCan,
+                cmic,
+                getMessage,
+            };
+        },
+    }).mount('#container');
+</script>
+</html>

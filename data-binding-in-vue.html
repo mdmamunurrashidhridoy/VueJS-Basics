@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+      #databinding {
+        margin: 50px;
+        font-size: 48px;
+      }
+      input {
+        font-size: 48px;
+      }
+      .v {
+        font-weight: 600;
+      }
+      .name {
+        color: #e91e63;
+      } /* pink */
+      .age {
+        color: #3f51b5;
+      } /* indigo */
+      .origin {
+        color: #009688;
+      } /* teal */
+    </style>
+  </head>
+  <body>
+    <div id="databinding">
+      Enter character name:
+      <input type="text" v-model="name" />
+
+      <br /><br />
+
+      Enter character age:
+      <input type="number" v-model="age" />
+
+      <br /><br />
+
+      Enter character origin:
+      <input type="text" v-model="origin" />
+
+      <p>
+        '<span class="v name">{{name}}</span>' is '<span class="v age"
+          >{{age}}</span
+        >' years old and originated from the book '<span class="v origin"
+          >{{origin}}</span
+        >'.
+      </p>
+    </div>
+  </body>
+  <script>
+    const { createApp, ref, reactive } = Vue;
+    const name = ref("Elizabeth Lavenza");
+    const age = ref(23);
+    const origin = ref("Frankestein");
+    createApp({
+      setup() {
+        return {
+          name,
+          age,
+          origin,
+        };
+      },
+    }).mount("#databinding");
+  </script>
+</html>

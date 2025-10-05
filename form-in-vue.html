@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Binding Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app" class="container">
+        <div class="bg-info p-5 rounded m-5">
+            <div class="h2 text-center">Learn Vue -Form📝</div>
+            <hr>
+            <form action="" v-on:submit.prevent="handleSubmit">
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Email</span>
+                    <input type="text" class="form-control" v-model="formobj.email">
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Name</span>
+                    <input type="text" class="form-control" v-model="formobj.name">
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">Phone</span>
+                    <input type="number" class="form-control" v-model.number="formobj.phone">
+                </div>
+                <div class="border p-1">
+                    <label class="form-label">Gender</label><br>
+                    <input type="radio" class="form-check-input" v-model="formobj.gender"
+                    value="male" name="inlineRadioOptions">Male</input>
+                    <input type="radio" class="form-check-input" v-model="formobj.gender"
+                    value="female" name="inlineRadioOptions">Female</input>
+                </div>
+                <div class="input-group mb-3">
+                    <input type="checkbox" class="form-check-input" v-model="formobj.subscribe">
+                    <label class="form-check-label"> &nbsp; Subscribe to newsletter.</label>
+                </div>
+                <div class="text-center p-3">
+                    <button class="btn btn-success m-2 w-25" v-on:click="">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+<script>
+    const { createApp, ref, reactive, watch, computed } = Vue;
+
+    createApp({
+        setup() {
+            const formobj = reactive({
+                email: '',
+                name: '',
+                phone: '',
+                subscribe: false,
+                gender: '',
+            });
+
+            function handleSubmit() {
+                console.log(formobj);
+
+            }
+            return {
+                formobj,
+                handleSubmit,
+            };
+        },
+    }).mount('#app');
+</script>
+
+</html>

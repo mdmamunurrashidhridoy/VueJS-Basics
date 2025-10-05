@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body{
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            background-color: brown;
+        }
+        button{
+            font-size: 48px;
+            background-color:cadetblue;
+        }
+        p{
+            font-size: 32px;
+            color:tomato;
+        }
+        input{
+            font-size: 32px;
+        }
+    </style>
+</head>
+<body>
+    <div id="eventTutorial">
+        <button v-on:click="buttonClickAlert($event)">click Here</button>
+        <p>x:{{x}} y:{{y}}</p>
+        <input type="text" v-on:keyup="showPara($event)">
+        <p>{{para}}</p>
+    </div>
+</body>
+<script>
+    const {createApp, ref, reactive } = Vue;
+    createApp({
+        setup(){
+            let x = ref(0);
+            let y = ref(0);
+            let para = ref('');
+            function buttonClickAlert(e){
+                // alert(m);
+                x.value = e.x;
+                y.value = e.y;
+            };
+            function showPara(e){
+                // alert(e);
+                console.log(e);
+                para.value = para.value + e.key;
+            };
+            return {
+                buttonClickAlert,
+                x,
+                y,
+                para,
+                showPara
+            };
+        },
+    }).mount('#eventTutorial');
+</script>
+</html>
